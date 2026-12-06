@@ -1,4 +1,4 @@
-# kubectl create secret tls authservice-tls -n activator-authservice --key=/home/sdlfly2000/Projects/Certificates/authservice-server-certificate.key --cert=/home/sdlfly2000/Projects/Certificates/authservice-server-certificate.crt
+# kubectl create secret tls authservice-tls -n activator-authservice --key=/home/sdlfly2000/Projects/Certificates/default-server-certificate.key --cert=/home/sdlfly2000/Projects/Certificates/default-server-certificate.crt
 
 apiVersion: v1
 kind: Namespace
@@ -21,6 +21,7 @@ spec:
         app: authservice
       annotations:
         co.elastic.logs/enabled: "true"
+        elastic.co/dataset: "activator_authservice"
     spec:
       securityContext:
         runAsUser: 0

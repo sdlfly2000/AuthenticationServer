@@ -4,8 +4,9 @@
 flowchart TB
     subgraph main [<div style='display:flex; justify-content:flex-start; align-items:flex-start;width:60em'>Application.Service.DeleteUserClaimCommandHandler</div>]
         direction TB
-        start((Start)) -->
-        FindUser[Find User By UserId] -->
+        start(("Start 
+        [UserId: Guid]")) -->
+        FindUser["Find User By UserId -> [repository.GetUserById(id)]"] -->
         check1{Found?} --"no"-->
         userNotFound["Throw Not found exception"]      
         check1 --"yes"--> userFound["Delete Claim from User"] -->

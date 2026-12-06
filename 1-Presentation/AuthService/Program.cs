@@ -57,6 +57,9 @@ builder.Services
     .RegisterDomain("AuthService", "Infra.Database", "Infra.Shared.Core", "Infra.Core", "Application.Services", "Application.Gateway")
     .RegisterNotifications("Application.Services");
 
+// Elastic APM
+builder.Services.AddAllElasticApm();
+
 var app = builder.Build();
 
 app.UseSerilogRequestLogging();
