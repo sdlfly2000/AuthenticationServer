@@ -18,6 +18,7 @@ namespace Application.Services.User.Queries
             _serviceProvider = serviceProvider;
         }
 
+        [Span(nameof(GetAllClaimTypesRequestHandler))]
         [LogTrace(returnType: typeof(GetClaimTypesResponse))]
         public async Task<GetClaimTypesResponse> Handle(GetClaimTypesRequest request, CancellationToken cancellationToken)
         {

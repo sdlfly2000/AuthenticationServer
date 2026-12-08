@@ -1,5 +1,7 @@
 using Application.Services.ReqRes;
 using Common.Core.CQRS.Request;
+using Elastic.Apm;
+using Elastic.Apm.Api;
 using Infra.Database;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -16,6 +18,7 @@ public class DeleteUserClaimStepDefinitions
     private string _version;
     private DeleteUserClaimRequest _deleteUserClaimRequest;
     private DeleteUserClaimResponse _deleteUserClaimResponse;
+    private ITransaction _transaction;
 
     private readonly IdDbContext _dbContext;
     private readonly IRequestHandler<DeleteUserClaimRequest, DeleteUserClaimResponse> _handler;
@@ -24,6 +27,7 @@ public class DeleteUserClaimStepDefinitions
     {
         _dbContext = dbContext;
         _handler = handler;
+        _transaction = Agent.Tracer.StartTransaction("TestTransaction", ApiConstants.TypeRequest);
     }
 
     [BeforeScenario("DeleteUserClaimSuccessful")]

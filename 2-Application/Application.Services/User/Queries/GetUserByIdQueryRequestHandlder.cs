@@ -19,6 +19,7 @@ namespace Application.Services.User.Queries
             _serviceProvider = serviceProvider;
         }
 
+        [Span(nameof(GetUserByIdQueryRequestHandlder))]
         [LogTrace(returnType: typeof(GetUserByIdResponse))]
         public async Task<GetUserByIdResponse> Handle(GetUserByIdRequest request, CancellationToken cancellationToken)
         {

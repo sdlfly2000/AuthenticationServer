@@ -3,12 +3,15 @@ using Common.Core.CQRS;
 using Common.Core.CQRS.Request;
 using Common.Core.DependencyInjection;
 using Domain.User.Entities;
+using Elastic.Apm;
+using Elastic.Apm.Api;
 using Infra.Core.Test;
 using Infra.Database;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Serilog;
+using User = Domain.User.Entities.User;
 
 namespace Application.Service.AutomationTest.CommandHandlers
 {
@@ -16,6 +19,8 @@ namespace Application.Service.AutomationTest.CommandHandlers
     public class RegisterUserCommandHandlerAutomationTest
     {
         private const string UserName = "UserNameForRegisteruserAutomationTest";
+        private ITransaction _transaction = Agent.Tracer.StartTransaction("TestTransaction", ApiConstants.TypeRequest);
+
         private static ServiceProvider? _serviceProvider;
         private static IdDbContext _dbContext;
         private IRequestHandler<RegisterUserRequest, RegisterUserResponse> _handler;

@@ -1,5 +1,7 @@
 using Application.Services.ReqRes;
 using Common.Core.CQRS.Request;
+using Elastic.Apm;
+using Elastic.Apm.Api;
 using Infra.Database;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
@@ -14,6 +16,7 @@ namespace Application.Services.BDD.StepDefinitions
         private string _version;
         private AddUserClaimRequest _addUserClaimRequest;
         private AddUserClaimResponse _addUserClaimResponse;
+        private ITransaction _transaction;
 
         private readonly IdDbContext _dbContext;
         private readonly IRequestHandler<AddUserClaimRequest, AddUserClaimResponse> _handler;
@@ -22,6 +25,7 @@ namespace Application.Services.BDD.StepDefinitions
         {
             _dbContext = dbContext;
             _handler = handler;
+            _transaction = Agent.Tracer.StartTransaction("TestTransaction", ApiConstants.TypeRequest);
         }
 
         [AfterScenario("AddUserClaimSuccessful")]

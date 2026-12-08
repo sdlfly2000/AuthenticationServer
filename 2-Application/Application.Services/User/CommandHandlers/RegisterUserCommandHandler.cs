@@ -20,6 +20,7 @@ namespace Application.Services.User.Commands
             _serviceProvider = serviceProvider;
         }
 
+        [Span(nameof(RegisterUserCommandHandler))]
         [LogTrace(returnType: typeof(RegisterUserResponse))]
         public async Task<RegisterUserResponse> Handle(RegisterUserRequest request, CancellationToken cancellationToken)
         {

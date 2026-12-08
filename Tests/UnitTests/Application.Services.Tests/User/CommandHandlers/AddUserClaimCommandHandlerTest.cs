@@ -5,6 +5,8 @@ using Common.Core.Domain;
 using Domain.User.Persistors;
 using Domain.User.Repositories;
 using Domain.User.ValueObjects;
+using Elastic.Apm;
+using Elastic.Apm.Api;
 using Infra.Core.RequestTrace;
 using Infra.Core.Test;
 using Microsoft.Extensions.DependencyInjection;
@@ -23,12 +25,14 @@ namespace Application.Services.Tests.User.CommandHandlers
         private Mock<IUserRepository> _userRepositoryMock;
         private Mock<IUserPersistor> _userPersistorMock;
         private IServiceProvider _serviceProvider;
+        private ITransaction _transaction;
 
         private AddUserClaimCommandHandler _addUserClaimCommandHandler;
 
         [TestInitialize]
         public void TestInitialize()
         {
+            _transaction = Agent.Tracer.StartTransaction("TestTransaction", ApiConstants.TypeRequest);
             _user = Domain.User.Entities.User.Create(UserName);
 
             _userPersistorMock = new Mock<IUserPersistor>();

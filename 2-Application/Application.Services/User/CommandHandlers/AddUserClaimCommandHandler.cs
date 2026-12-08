@@ -17,6 +17,7 @@ namespace Application.Services.User.CommandHandlers
     {
         private readonly IServiceProvider _serviceProvider = serviceProvider;
 
+        [Span(nameof(AddUserClaimCommandHandler))]
         [LogTrace(returnType: typeof(AddUserClaimResponse))]
         public async Task<AddUserClaimResponse> Handle(AddUserClaimRequest request, CancellationToken cancellationToken)
         {

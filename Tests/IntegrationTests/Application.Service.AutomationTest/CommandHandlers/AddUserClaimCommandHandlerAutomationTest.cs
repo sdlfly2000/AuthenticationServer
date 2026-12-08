@@ -4,6 +4,8 @@ using Common.Core.CQRS.Request;
 using Common.Core.DependencyInjection;
 using Domain.User.Entities;
 using Domain.User.Persistors;
+using Elastic.Apm;
+using Elastic.Apm.Api;
 using Infra.Core.Test;
 using Infra.Database;
 using Microsoft.EntityFrameworkCore;
@@ -11,6 +13,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Serilog;
 using System.Security.Claims;
+using User = Domain.User.Entities.User;
 
 namespace Application.Service.AutomationTest.CommandHandlers
 {
@@ -18,7 +21,8 @@ namespace Application.Service.AutomationTest.CommandHandlers
     public class AddUserClaimCommandHandlerAutomationTest
     {
         private const string UserName = "UserNameForAddUserClaimTest";
-        private static string? UserNameId;    
+        private static string? UserNameId;
+        private ITransaction _transaction = Agent.Tracer.StartTransaction("TestTransaction", ApiConstants.TypeRequest);
 
         private static ServiceProvider? _serviceProvider;
         private static IdDbContext? _dbContext;

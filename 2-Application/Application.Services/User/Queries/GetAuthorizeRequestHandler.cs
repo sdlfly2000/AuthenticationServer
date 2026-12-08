@@ -21,6 +21,7 @@ namespace Application.Services.User.Queries
             _serviceProvider = serviceProvider;
         }
 
+        [Span(nameof(GetAuthorizeRequestHandler))]
         [LogTrace(returnType: typeof(AuthorizeResponse))]
         public async Task<AuthorizeResponse> Handle(AuthorizeRequest request, CancellationToken cancellationToken)
         {

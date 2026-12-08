@@ -14,6 +14,7 @@ public class UserGateway(IEventBus eventBus, IServiceProvider serviceProvider) :
 {
     private readonly IServiceProvider _serviceProvider = serviceProvider;
 
+    [Span(nameof(AssignApp))]
     [LogTrace(returnType: typeof(AssignAppResponse))]
     public async Task<AssignAppResponse> AssignApp(AssignAppRequest request, CancellationToken token)
     {
@@ -23,6 +24,7 @@ public class UserGateway(IEventBus eventBus, IServiceProvider serviceProvider) :
         return new AssignAppResponse(response.ErrorMessage, response.Success);
     }
 
+    [Span(nameof(AssignRole))]
     [LogTrace(returnType: typeof(AssignRoleResponse))]
     public async Task<AssignRoleResponse> AssignRole(AssignRoleRequest request, CancellationToken token)
     {
@@ -45,7 +47,8 @@ public class UserGateway(IEventBus eventBus, IServiceProvider serviceProvider) :
 
         return new AssignRoleResponse(response.ErrorMessage, response.Success);
     }
-
+    
+    [Span(nameof(Register))]
     [LogTrace(returnType: typeof(RegisterUserResponse))]
     public async Task<RegisterUserResponse> Register(RegisterUserRawRequest request, CancellationToken token)
     {
