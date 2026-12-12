@@ -1,5 +1,6 @@
 ﻿using Common.Core.AOP.LogTrace;
 using Common.Core.DependencyInjection;
+using Elastic.Apm;
 using Infra.Core.Configurations;
 using Microsoft.AspNetCore.Http;
 using System.Security.Claims;
@@ -13,7 +14,7 @@ namespace Infra.Core.Middlewares
     {
         async Task IMiddleware.InvokeAsync(HttpContext context, RequestDelegate next)
         {
-            requestContext.TraceId = Guid.NewGuid().ToString();
+            requestContext.TraceId = Agent.Tracer.CurrentTransaction.TraceId;
             var appName = ConfigurationService.GetConfiguration()["Application:Properties:Name"];
 
             var currentUserId = context.User.Claims.SingleOrDefault(c => c.Type.Equals(ClaimTypes.NameIdentifier))?.Value;
