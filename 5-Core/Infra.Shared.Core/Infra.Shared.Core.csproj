@@ -8,7 +8,7 @@
 
   <ItemGroup>
     <PackageReference Include="IdeaActivator.Common.Core" Version="1.1.29" />
-    <PackageReference Include="IdeaActivator.Common.Core.AOP" Version="1.0.15" />
+    <PackageReference Include="IdeaActivator.Common.Core.AOP" Version="1.0.19" />
     <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="10.0.15" />
     <PackageReference Include="MockQueryable.Moq" Version="10.0.13" />
     <PackageReference Include="MrAdvice" Version="2.24.0" />
