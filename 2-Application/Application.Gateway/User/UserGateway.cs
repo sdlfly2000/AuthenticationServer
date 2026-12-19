@@ -5,13 +5,15 @@ using Common.Core.CQRS;
 using Common.Core.DependencyInjection;
 using Infra.Core;
 using Infra.Core.Authorization;
+using Serilog;
 using System.Security.Claims;
 
 namespace Application.Gateway.User;
 
 [ServiceLocate(typeof(IUserGateway))]
-public class UserGateway(IEventBus eventBus, IServiceProvider serviceProvider) : IUserGateway
+public class UserGateway(ILogger logger, IEventBus eventBus, IServiceProvider serviceProvider) : IUserGateway
 {
+    private readonly ILogger _logger = logger;
     private readonly IServiceProvider _serviceProvider = serviceProvider;
 
     [Span(nameof(AssignApp))]
@@ -44,6 +46,8 @@ public class UserGateway(IEventBus eventBus, IServiceProvider serviceProvider) :
         var roleClaimValue = $"{request.AppName}:{request.RoleName}";
         var addUserClaimRequest = new AddUserClaimRequest(request.UserId, ClaimTypes.Role, roleClaimValue);
         var response = await eventBus.Send<AddUserClaimRequest, AddUserClaimResponse>(addUserClaimRequest, token).ConfigureAwait(false);
+
+        _logger.Information("AssignRole: User:{UserId} assigned role:{RoleName} for app:{AppName}.", request.UserId, request.RoleName, request.AppName);
 
         return new AssignRoleResponse(response.ErrorMessage, response.Success);
     }

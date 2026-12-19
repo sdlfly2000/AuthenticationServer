@@ -3,6 +3,7 @@ using Common.Core.DependencyInjection;
 using Elastic.Apm;
 using Infra.Core.Configurations;
 using Microsoft.AspNetCore.Http;
+using Serilog.Context;
 using System.Security.Claims;
 
 namespace Infra.Core.Middlewares
@@ -25,7 +26,10 @@ namespace Infra.Core.Middlewares
             requestContext.CurrentUserId = string.IsNullOrEmpty(currentUserId) ? Guid.Empty : Guid.Parse(currentUserId);
             requestContext.CurrentUserRoles = GetRoleFromClaims(appName, roles);
 
-            await next.Invoke(context);
+            using (LogContext.PushProperty("TraceId", requestContext.TraceId))
+            {
+                await next.Invoke(context);
+            }
         }
 
         private List<string> GetRoleFromClaims(string? appName, List<string> allRoles)
