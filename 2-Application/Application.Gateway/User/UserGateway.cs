@@ -5,6 +5,7 @@ using Common.Core.CQRS;
 using Common.Core.DependencyInjection;
 using Infra.Core;
 using Infra.Core.Authorization;
+using Infra.Core.Exceptions;
 using Serilog;
 using System.Security.Claims;
 
@@ -22,6 +23,10 @@ public class UserGateway(ILogger logger, IEventBus eventBus, IServiceProvider se
     {
         var addUserClaimequest = new AddUserClaimRequest(request.UserId, ClaimTypesEx.AppsAuthenticated, request.AppName);
         var response = await eventBus.Send<AddUserClaimRequest, AddUserClaimResponse>(addUserClaimequest, token).ConfigureAwait(false);
+
+        ResponseErrorException.ThrowIfNotSuccess(response);
+
+        _logger.Information("AssignApp: User:{UserId} assigned app:{AppName}.", request.UserId, request.AppName);
 
         return new AssignAppResponse(response.ErrorMessage, response.Success);
     }
@@ -47,6 +52,8 @@ public class UserGateway(ILogger logger, IEventBus eventBus, IServiceProvider se
         var addUserClaimRequest = new AddUserClaimRequest(request.UserId, ClaimTypes.Role, roleClaimValue);
         var response = await eventBus.Send<AddUserClaimRequest, AddUserClaimResponse>(addUserClaimRequest, token).ConfigureAwait(false);
 
+        ResponseErrorException.ThrowIfNotSuccess(response);
+
         _logger.Information("AssignRole: User:{UserId} assigned role:{RoleName} for app:{AppName}.", request.UserId, request.RoleName, request.AppName);
 
         return new AssignRoleResponse(response.ErrorMessage, response.Success);
@@ -63,6 +70,12 @@ public class UserGateway(ILogger logger, IEventBus eventBus, IServiceProvider se
             pwdExtracted,
             request.DisplayName);
 
-        return await eventBus.Send<RegisterUserRequest, RegisterUserResponse>(registerUserRequest, token);
+        var response = await eventBus.Send<RegisterUserRequest, RegisterUserResponse>(registerUserRequest, token);
+
+        ResponseErrorException.ThrowIfNotSuccess(response);
+
+        _logger.Information("Register: User registered with username:{UserName}.", request.UserName);
+
+        return response;
     }
 }
