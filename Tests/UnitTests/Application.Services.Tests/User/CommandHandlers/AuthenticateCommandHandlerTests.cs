@@ -2,6 +2,8 @@
 using Application.Services.User.CommandHandlers;
 using Common.Core.Authentication;
 using Domain.User.Repositories;
+using Elastic.Apm;
+using Elastic.Apm.Api;
 using Infra.Core.Test;
 using Microsoft.Extensions.Options;
 using Moq;
@@ -21,12 +23,15 @@ namespace Application.Services.Tests.User.CommandHandlers
 
         private Mock<IUserRepository> _userRepositoryMock;
         private IServiceProvider _serviceProvider;
+        private ITransaction _transaction;
 
         private AuthenticateCommandHandler _authenticateCommandHandler;
 
         [TestInitialize]
         public void TestInitialize()
         {
+            _transaction = Agent.Tracer.StartTransaction("TestTransaction", ApiConstants.TypeRequest);
+
             Domain.User.Entities.User? user = new(UserName)
             {
                 DisplayName = DisplayName

@@ -14,6 +14,7 @@ public class GetAllAppNamesRequestHandler(IServiceProvider serviceProvider, IUse
     private readonly IServiceProvider _serviceProvider = serviceProvider;
     private readonly IUserRepository _userRepository = userRepository;
 
+    [Span(nameof(GetAllAppNamesRequestHandler))]
     [LogTrace(returnType: typeof(GetAllAppNamesResponse))]
     public async Task<GetAllAppNamesResponse> Handle(GetAllAppNamesRequest request, CancellationToken cancellationToken)
     {

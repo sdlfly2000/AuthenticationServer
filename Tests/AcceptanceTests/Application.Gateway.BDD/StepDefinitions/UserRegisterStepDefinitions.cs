@@ -2,6 +2,8 @@ using Application.Gateway.User;
 using Application.Gateway.User.Models;
 using Application.Services.ReqRes;
 using Domain.User.Repositories;
+using Elastic.Apm;
+using Elastic.Apm.Api;
 using Infra.Database;
 using Microsoft.EntityFrameworkCore;
 using Reqnroll;
@@ -26,6 +28,7 @@ public class UserRegisterStepDefinitions(
     private Guid _userId;
     private Domain.User.Entities.User _userRegistered;
     private string _userDisplayName;
+    private ITransaction _transaction = Agent.Tracer.StartTransaction("TestTransaction", ApiConstants.TypeRequest);
 
     [BeforeScenario]
     public async Task Initial()

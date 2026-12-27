@@ -62,8 +62,6 @@ builder.Services.AddAllElasticApm();
 
 var app = builder.Build();
 
-app.UseSerilogRequestLogging();
-
 app.UseDefaultFiles();
 app.UseStaticFiles();
 

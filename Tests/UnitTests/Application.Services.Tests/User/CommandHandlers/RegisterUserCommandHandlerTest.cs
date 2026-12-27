@@ -4,6 +4,8 @@ using Common.Core.AOP.LogTrace;
 using Common.Core.Domain;
 using Domain.User.Persistors;
 using Domain.User.ValueObjects;
+using Elastic.Apm;
+using Elastic.Apm.Api;
 using Infra.Core.RequestTrace;
 using Infra.Core.Test;
 using Microsoft.Extensions.DependencyInjection;
@@ -22,12 +24,14 @@ namespace Application.Services.Tests.User.CommandHandlers
 
         private Mock<IUserPersistor> _userPersistorMock;
         private IServiceProvider _serviceProvider;
+        private ITransaction _transaction;
 
         private RegisterUserCommandHandler _registerUserCommandHandler;
 
         [TestInitialize]
         public void TestInitialize()
         {
+            _transaction = Agent.Tracer.StartTransaction("TestTransaction", ApiConstants.TypeRequest);
             _userPersistorMock = new Mock<IUserPersistor>();
             
             var serviceCollection= new ServiceCollection();

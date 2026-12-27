@@ -25,6 +25,7 @@ namespace Application.Services.User.CommandHandlers
             _serviceProvider = serviceProvider;
         }
 
+        [Span(nameof(DeleteUserClaimCommandHandler))]
         [LogTrace(returnType: typeof(DeleteUserClaimResponse))]
         public async Task<DeleteUserClaimResponse> Handle(DeleteUserClaimRequest request, CancellationToken cancellationToken)
         {

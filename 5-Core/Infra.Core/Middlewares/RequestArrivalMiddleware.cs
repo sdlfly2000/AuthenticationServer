@@ -1,7 +1,9 @@
 ﻿using Common.Core.AOP.LogTrace;
 using Common.Core.DependencyInjection;
+using Elastic.Apm;
 using Infra.Core.Configurations;
 using Microsoft.AspNetCore.Http;
+using Serilog.Context;
 using System.Security.Claims;
 
 namespace Infra.Core.Middlewares
@@ -13,7 +15,7 @@ namespace Infra.Core.Middlewares
     {
         async Task IMiddleware.InvokeAsync(HttpContext context, RequestDelegate next)
         {
-            requestContext.TraceId = Guid.NewGuid().ToString();
+            requestContext.TraceId = Agent.Tracer.CurrentTransaction.TraceId;
             var appName = ConfigurationService.GetConfiguration()["Application:Properties:Name"];
 
             var currentUserId = context.User.Claims.SingleOrDefault(c => c.Type.Equals(ClaimTypes.NameIdentifier))?.Value;
@@ -24,7 +26,10 @@ namespace Infra.Core.Middlewares
             requestContext.CurrentUserId = string.IsNullOrEmpty(currentUserId) ? Guid.Empty : Guid.Parse(currentUserId);
             requestContext.CurrentUserRoles = GetRoleFromClaims(appName, roles);
 
-            await next.Invoke(context);
+            using (LogContext.PushProperty("TraceId", requestContext.TraceId))
+            {
+                await next.Invoke(context);
+            }
         }
 
         private List<string> GetRoleFromClaims(string? appName, List<string> allRoles)

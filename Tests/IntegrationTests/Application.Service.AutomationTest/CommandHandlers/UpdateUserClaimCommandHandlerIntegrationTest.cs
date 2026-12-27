@@ -5,6 +5,8 @@ using Domain.User.Entities;
 using Domain.User.Persistors;
 using Domain.User.Repositories;
 using Domain.User.ValueObjects;
+using Elastic.Apm;
+using Elastic.Apm.Api;
 using Infra.Core.Test;
 using Infra.Database;
 using Microsoft.EntityFrameworkCore;
@@ -13,6 +15,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Serilog;
 using System.Diagnostics;
 using System.Security.Claims;
+using User = Domain.User.Entities.User;
 
 namespace Application.Service.AutomationTest.CommandHandlers
 {
@@ -22,6 +25,7 @@ namespace Application.Service.AutomationTest.CommandHandlers
         private static string UserId = "daca6f11-8ca8-4cd9-8197-2068ac993dec";
         private static string NewClaimValue = "NewClaimValue";
 
+        private ITransaction _transaction = Agent.Tracer.StartTransaction("TestTransaction", ApiConstants.TypeRequest);
         private static ServiceProvider? _serviceProvider;
         private static IdDbContext? _dbContext;
         private IRequestHandler<UpdateUserClaimRequest, UpdateUserClaimResponse> _handler;

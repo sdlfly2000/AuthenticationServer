@@ -20,6 +20,7 @@ namespace Application.Services.User.Queries
             _serviceProvider = serviceProvider;
         }
 
+        [Span(nameof(GetAllUsersQueryRequestHandler))]
         [LogTrace(returnType: typeof(GetAllUsersQueryResponse))]
         [ActiAuthorize(Right: EnumRights.UserList)]
         public async Task<GetAllUsersQueryResponse> Handle(GetAllUsersQueryRequest request, CancellationToken cancellationToken)

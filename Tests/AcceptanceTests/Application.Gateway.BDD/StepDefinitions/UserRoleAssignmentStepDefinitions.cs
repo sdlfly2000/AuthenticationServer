@@ -2,6 +2,8 @@ using Application.Gateway.User;
 using Application.Services.ReqRes;
 using Domain.User.Repositories;
 using Domain.User.ValueObjects;
+using Elastic.Apm;
+using Elastic.Apm.Api;
 using Infra.Core.Authorization;
 using Infra.Database;
 using Reqnroll;
@@ -21,6 +23,7 @@ namespace Application.Gateway.BDD.StepDefinitions
 
         private AssignRoleRequest? _assignRoleRequest;
         private AssignRoleResponse? _assignRoleResponse;
+        private ITransaction _transaction = Agent.Tracer.StartTransaction("TestTransaction", ApiConstants.TypeRequest);
 
         private string? _userId;
         private string? _appName;

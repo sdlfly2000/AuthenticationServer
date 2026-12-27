@@ -21,6 +21,7 @@ spec:
         app: authservice
       annotations:
         co.elastic.logs/enabled: "true"
+        co.elastic.logs/service.name: "AuthService"
         elastic.co/dataset: "activator_authservice"
     spec:
       securityContext:

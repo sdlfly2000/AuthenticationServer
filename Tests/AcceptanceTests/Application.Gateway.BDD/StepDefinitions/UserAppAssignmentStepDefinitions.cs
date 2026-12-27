@@ -2,6 +2,8 @@ using Application.Gateway.User;
 using Application.Services.ReqRes;
 using Domain.User.Repositories;
 using Domain.User.ValueObjects;
+using Elastic.Apm;
+using Elastic.Apm.Api;
 using Infra.Core.Authorization;
 using Infra.Database;
 using Reqnroll;
@@ -22,6 +24,8 @@ public class UserAppAssignmentStepDefinitions(
     private string? _appName;
     private AssignAppRequest? _assignAppRequest;
     private AssignAppResponse? _assignAppResponse;
+
+    private ITransaction _transaction = Agent.Tracer.StartTransaction("TestTransaction", ApiConstants.TypeRequest);
 
     [Given("User with UserId: {string}, AppName: {string}")]
     public void GivenUserWithUserIdAppName(string userId, string appName)

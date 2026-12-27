@@ -30,6 +30,7 @@ namespace Application.Services.User.CommandHandlers
             _serviceProvider = serviceProvider;
         }
 
+        [Span(nameof(AuthenticateCommandHandler))]
         [LogTrace(returnType: typeof(AuthenticateResponse))]
         public async Task<AuthenticateResponse> Handle(AuthenticateRequest request, CancellationToken cancellationToken)
         {

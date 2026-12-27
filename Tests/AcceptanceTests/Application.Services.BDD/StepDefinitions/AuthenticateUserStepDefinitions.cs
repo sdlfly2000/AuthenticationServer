@@ -1,5 +1,7 @@
 using Application.Services.ReqRes;
 using Common.Core.CQRS.Request;
+using Elastic.Apm;
+using Elastic.Apm.Api;
 using System.Diagnostics;
 
 namespace Application.Services.BDD.StepDefinitions
@@ -9,12 +11,14 @@ namespace Application.Services.BDD.StepDefinitions
     {
         private AuthenticateRequest? _authenticateRequest;
         private AuthenticateResponse? _authenticateResponse;
+        private ITransaction _transaction;
 
         private readonly IRequestHandler<AuthenticateRequest, AuthenticateResponse> _handler;
 
         public AuthenticateUserStepDefinitions(IRequestHandler<AuthenticateRequest, AuthenticateResponse> handler)
         {
             _handler = handler;
+            _transaction = Agent.Tracer.StartTransaction("TestTransaction", ApiConstants.TypeRequest);
         }
 
         [Given("an AuthenticateRequest with UserName {string}, Password {string} and UserAgent: {string}")]
