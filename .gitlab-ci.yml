@@ -1,0 +1,8 @@
+stages:
+  - build
+
+build:
+  stage: build
+  image: registry.activator.com/dotnet/aspnet:11.0
+  script:
+    - dotnet build --configuration release -p Version=$DATETIME --output ../../Build/AuthService/ || (echo "error" > ../../Deployment/devops.status; exit 1)
