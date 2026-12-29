@@ -5,5 +5,7 @@ build:
   stage: build
   image: registry.activator.com/dotnet/sdk-node:11.0
   script:
+    - npm install -g @angular/cli
     - DATETIME=$(date +"%Y.%m.%d.%H%M")
+    - ng build ./1-Presentation/WebUI/WebUI.esproj --configuration=production --output-path ./Build/AuthService/wwwroot --delete-output-path
     - dotnet build ./1-Presentation/AuthService/AuthService.csproj --configuration release -p Version=$DATETIME --output ./Build/AuthService/
