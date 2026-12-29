@@ -3,6 +3,7 @@ stages:
 
 build:
   stage: build
-  image: registry.activator.com/dotnet/sdk:11.0
+  image: registry.activator.com/dotnet/sdk-node:11.0
   script:
-    - dotnet build --configuration release -p Version=$DATETIME --output ./Build/AuthService/
+    - DATETIME=$(date +"%Y.%m.%d.%H%M")
+    - dotnet build ./1-Presentation/AuthService/AuthService.csproj --configuration release -p Version=$DATETIME --output ./Build/AuthService/
