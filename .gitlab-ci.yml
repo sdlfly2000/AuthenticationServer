@@ -6,6 +6,7 @@ build:
   image: registry.activator.com/dotnet/sdk-node:11.0
   script:
     - cd ./1-Presentation/WebUI/
+    - npm install
     - ng build --configuration=production --output-path ../../Build/AuthService/wwwroot --delete-output-path
     - cd ../../
     - DATETIME=$(date +"%Y.%m.%d.%H%M")
