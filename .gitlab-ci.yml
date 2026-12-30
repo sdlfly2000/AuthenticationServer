@@ -26,12 +26,13 @@ build-image:
     - job: build-app
       artifacts: true
   script:
-    - cat /etc/hosts
-    - hostname
+    - DATETIME=$(date +"%Y.%m.%d.%H%M")
     - /kaniko/executor
       --context "${CI_PROJECT_DIR}"
       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
-      --destination "registry.activator.com/authservice/authservice:last"
+      --destination "registry.activator.com/authservice/authservice:${DATETIME}"
+      --skip-tls-verify
+      --skip-tls-verify-pull
   artifacts:
     paths:
       - ./Build
