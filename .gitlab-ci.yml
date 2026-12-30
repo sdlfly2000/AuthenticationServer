@@ -21,12 +21,14 @@ build:
 
 build-image:
   stage: build
-  image: registry.activator.com/library/docker:29.10.2-dind
-  services:
-    - name: docker:29-dind
-      command: ["--tls=false"]
-  variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
+  image: registry.activator.com/osscontainertools/kaniko:v1.29.4-alpine
+  entrypoint: [""]
   script:
-    - docker info
+    - /kaniko/executor
+      --context "./Build/AuthService"
+      --dockerfile "./Build/AuthService/Dockerfile"
+      --destination "registry.activator.com/authservice/authservice:last"
+  artifacts:
+    paths:
+      - ./Build
+    expire_in: 1 hour
