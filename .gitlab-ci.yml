@@ -22,7 +22,6 @@ build:
 build-image:
   stage: build
   image: registry.activator.com/osscontainertools/kaniko:v1.29.4-alpine
-  entrypoint: [""]
   script:
     - /kaniko/executor
       --context "./Build/AuthService"
