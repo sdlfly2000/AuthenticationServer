@@ -1,9 +1,9 @@
 stages:
-  - build
+  - build-app
   - build-image
 
-build:
-  stage: build
+build-app:
+  stage: build-app
   image: registry.activator.com/dotnet/sdk-node:11.0
   variables:
     NODE_OPTIONS: "--dns-result-order=ipv4first"
@@ -20,12 +20,15 @@ build:
     expire_in: 1 hour
 
 build-image:
-  stage: build
+  stage: build-image
   image: registry.activator.com/osscontainertools/kaniko:v1.29.4-alpine
+  needs:
+    - job: build-app
+      artifacts: true
   script:
     - /kaniko/executor
-      --context "./Build/AuthService"
-      --dockerfile "./Build/AuthService/Dockerfile"
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
       --destination "registry.activator.com/authservice/authservice:last"
   artifacts:
     paths:
