@@ -1,6 +1,28 @@
 stages:
+  - tests
   - build-app
   - build-image
+
+test-UnitTest:
+  stage: tests
+  image: registry.activator.com/dotnet/sdk-node:11.0
+  script:
+    - dotnet test ./Tests/UnitTests/Application.Services.Tests/ --filter "TestCategory=UnitTest"
+    - dotnet test ./Tests/UnitTests/Domain.Tests/ --filter "TestCategory=UnitTest"
+    - dotnet test ./Tests/UnitTests/Infra.Database.Tests/ --filter "TestCategory=UnitTest"
+  
+test-bdd:
+  stage: tests
+  image: registry.activator.com/dotnet/sdk-node:11.0
+  script:
+    - dotnet test ./Tests/AcceptanceTests/Application.Gateway.BDD/ --filter "TestCategory=UserAcceptanceTest"
+    - dotnet test ./Tests/AcceptanceTests/Application.Services.BDD/ --filter "TestCategory=UserAcceptanceTest"
+
+test-integration:
+  stage: tests
+  image: registry.activator.com/dotnet/sdk-node:11.0
+  script:
+    - dotnet test ./Tests/IntegrationTests/Application.Service.AutomationTest/ --filter "TestCategory=IntegrationTest"
 
 build-app:
   stage: build-app
@@ -33,7 +55,3 @@ build-image:
       --destination "registry.activator.com/authservice/authservice:${DATETIME}"
       --skip-tls-verify
       --skip-tls-verify-pull
-  artifacts:
-    paths:
-      - ./Build
-    expire_in: 1 hour
