@@ -1,5 +1,6 @@
 stages:
   - build
+  - build-image
 
 build:
   stage: build
@@ -8,9 +9,24 @@ build:
     NODE_OPTIONS: "--dns-result-order=ipv4first"
   script:
     - cd ./1-Presentation/WebUI/
-    - node -v
     - npm install
     - ng build --configuration=production --output-path ../../Build/AuthService/wwwroot --delete-output-path
     - cd ../../
     - DATETIME=$(date +"%Y.%m.%d.%H%M")
     - dotnet build ./1-Presentation/AuthService/AuthService.csproj --configuration release -p Version=$DATETIME --output ./Build/AuthService/
+  artifacts:
+    paths:
+      - ./Build/AuthService
+    expire_in: 1 hour
+
+build-image:
+  stage: build
+  image: registry.activator.com/library/docker:29.10.2-dind
+  services:
+    - name: docker:29-dind
+      command: ["--tls=false"]
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  script:
+    - docker info
