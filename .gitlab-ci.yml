@@ -26,6 +26,8 @@ build-image:
     - job: build-app
       artifacts: true
   script:
+    - cat /etc/hosts
+    - hostname
     - /kaniko/executor
       --context "${CI_PROJECT_DIR}"
       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
