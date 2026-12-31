@@ -51,6 +51,7 @@ build-image:
   script:
     - version=$(cat "${CI_PROJECT_DIR}/Build/AuthService/version" | tr -d '[:space:]')
     - echo "Building image version -> ${version}"
+    - cd ${CI_PROJECT_DIR}/Build/AuthService/
     - /kaniko/executor
       --context "${CI_PROJECT_DIR}"
       --dockerfile "${CI_PROJECT_DIR}/Build/AuthService/Dockerfile"
