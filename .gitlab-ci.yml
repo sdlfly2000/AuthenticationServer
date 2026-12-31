@@ -49,7 +49,7 @@ build-image:
     - job: build-app
       artifacts: true
   script:
-    - version=$(${CI_PROJECT_DIR}/version)
+    - version=$(cat "${CI_PROJECT_DIR}/version")
     - /kaniko/executor
       --context "${CI_PROJECT_DIR}"
       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
