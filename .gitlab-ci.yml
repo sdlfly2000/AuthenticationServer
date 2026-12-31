@@ -53,7 +53,7 @@ build-image:
     - echo "Building image version -> ${version}"
     - cd ${CI_PROJECT_DIR}/Build/AuthService/
     - /kaniko/executor
-      --context "${CI_PROJECT_DIR}"
+      --context "${CI_PROJECT_DIR}/Build/AuthService/"
       --dockerfile "${CI_PROJECT_DIR}/Build/AuthService/Dockerfile"
       --destination "registry.activator.com/authservice/authservice:${version}"
       --skip-tls-verify
