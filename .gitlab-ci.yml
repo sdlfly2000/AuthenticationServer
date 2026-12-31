@@ -36,6 +36,7 @@ build-app:
     - cd ../../
     - DATETIME=$(date +"%Y.%m.%d.%H%M")
     - dotnet build ./1-Presentation/AuthService/AuthService.csproj --configuration release -p Version=$DATETIME --output ./Build/AuthService/
+    - echo $DATETIME > ./Build/AuthService/version
   artifacts:
     paths:
       - ./Build/AuthService
@@ -48,10 +49,10 @@ build-image:
     - job: build-app
       artifacts: true
   script:
-    - DATETIME=$(date +"%Y.%m.%d.%H%M")
+    - version=$(${CI_PROJECT_DIR}/version)
     - /kaniko/executor
       --context "${CI_PROJECT_DIR}"
       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
-      --destination "registry.activator.com/authservice/authservice:${DATETIME}"
+      --destination "registry.activator.com/authservice/authservice:${version}"
       --skip-tls-verify
       --skip-tls-verify-pull
