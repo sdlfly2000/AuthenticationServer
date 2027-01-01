@@ -42,7 +42,7 @@ build-app:
     NODE_OPTIONS: "--dns-result-order=ipv4first --network-family-autoselection=false"
   script:
     - cd ./1-Presentation/WebUI/
-    - npm install --registry=https://registry.npmmirror.com
+    - npm install --registry=https://registry.npmmirror.com --local-address=0.0.0.0
     - ng build --configuration=production --output-path ../../Build/AuthService/wwwroot --delete-output-path
     - cd ../../
     - DATETIME=$(date +"%Y.%m.%d.%H%M")
