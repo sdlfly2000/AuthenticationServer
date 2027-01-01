@@ -6,7 +6,7 @@ spec:
       options:
         - "Development"
         - "Production"
-
+---
 stages:
   - tests
   - build-app
