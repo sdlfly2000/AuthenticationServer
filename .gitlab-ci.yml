@@ -1,6 +1,16 @@
+spec:
+  inputs:
+    target_env:
+      type: string
+      default: "Production"
+      options:
+        - "Development"
+        - "Production"
+
 stages:
   - tests
   - build-app
+  - build-appsettings
   - build-image
 
 test-UnitTest:
@@ -42,11 +52,30 @@ build-app:
       - ./Build/AuthService
     expire_in: 1 hour
 
+build-appsettings:
+  stage: build-appsettings
+  image: registry.activator.com/library/ubuntu:24.04
+  environment: Production 
+  needs:
+    - job: build-app
+      artifacts: true
+  script:
+    - sed -i "s|{{dbHost}}|${dbHost}|g" ${CI_PROJECT_DIR}/Build/AuthService/appsettings.Production.json
+    - sed -i "s|{{dbUsername}}|${dbUsername}|g" ${CI_PROJECT_DIR}/Build/AuthService/appsettings.Production.json
+    - sed -i "s|{{dbPassword}}|${dbPassword}|g" ${CI_PROJECT_DIR}/Build/AuthService/appsettings.Production.json
+    - sed -i "s|{{redisHost}}|${redisHost}|g" ${CI_PROJECT_DIR}/Build/AuthService/appsettings.Production.json
+    - sed -i "s|{{redisPassword}}|${redisPassword}|g" ${CI_PROJECT_DIR}/Build/AuthService/appsettings.Production.json
+    - sed -i "s|{{rabbitMqHost}}|${rabbitMqHost}|g" ${CI_PROJECT_DIR}/Build/AuthService/appsettings.Production.json
+  artifacts:
+    paths:
+      - ./Build/AuthService
+    expire_in: 1 hour
+
 build-image:
   stage: build-image
   image: registry.activator.com/osscontainertools/kaniko:v1.29.4-alpine
   needs:
-    - job: build-app
+    - job: build-appsettings
       artifacts: true
   script:
     - version=$(cat "${CI_PROJECT_DIR}/Build/AuthService/version" | tr -d '[:space:]')
