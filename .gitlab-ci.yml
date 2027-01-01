@@ -12,6 +12,7 @@ stages:
   - build-app
   - build-appsettings
   - build-image
+  - deploy-k8s
 
 test-UnitTest:
   stage: tests
@@ -87,3 +88,16 @@ build-image:
       --destination "registry.activator.com/authservice/authservice:${version}"
       --skip-tls-verify
       --skip-tls-verify-pull
+
+deploy-k8s:
+  stage: deploy-k8s
+  image: registry.activator.com/alpine/kubectl:1.35.1
+  needs:
+    - job: build-appsettings
+      artifacts: true
+  script:
+    - version=$(cat "${CI_PROJECT_DIR}/Build/AuthService/version" | tr -d '[:space:]')
+    - echo "Building image version -> ${version}"
+    - cd ${CI_PROJECT_DIR}/Build/AuthService/
+    - sed -i "s|${AUTH_SERVICE_VERSION}|${version}|g" k8s-deployment.yaml
+    - kubectl apply -f k8s-deployment.yaml
