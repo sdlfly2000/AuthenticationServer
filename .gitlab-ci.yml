@@ -99,5 +99,5 @@ deploy-k8s:
     - version=$(cat "${CI_PROJECT_DIR}/Build/AuthService/version" | tr -d '[:space:]')
     - echo "Building image version -> ${version}"
     - cd ${CI_PROJECT_DIR}/Build/AuthService/
-    - sed -i "s|${AUTH_SERVICE_VERSION}|${version}|g" k8s-deployment.yaml
+    - sed -i "s|{{AUTH_SERVICE_VERSION}}|${version}|g" k8s-deployment.yaml
     - kubectl apply -f k8s-deployment.yaml
